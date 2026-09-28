@@ -1,0 +1,61 @@
+project:
+  name: GlucoSense
+  description: 🩺 A Streamlit-based Diabetes Risk Predictor using Random Forest Classifier
+  version: "1.0.0"
+  purpose: Educational and portfolio demonstration only
+
+app:
+  title: Diabetes Risk Predictor
+  page_icon: "🩺"
+  layout: wide
+  sidebar: collapsed
+
+data:
+  dataset_file: diabetes_dataset.csv
+  fallback_samples: 768
+  target_column: Outcome
+  test_size: 0.2
+  random_state: 42
+  features:
+    - Pregnancies
+    - Glucose
+    - BloodPressure
+    - SkinThickness
+    - Insulin
+    - BMI
+    - DiabetesPedigreeFunction
+    - Age
+
+model:
+  algorithm: RandomForestClassifier
+  n_estimators: 100
+  max_depth: 10
+  random_state: 42
+
+thresholds:
+  glucose:
+    unit: mg/dL
+    range: "70-140"
+  blood_pressure:
+    unit: mm Hg
+    range: "60-80"
+  bmi:
+    range: "18.5-24.9"
+  insulin:
+    unit: µU/mL
+    range: "16-166"
+  skin_thickness:
+    unit: mm
+    range: "10-40"
+  diabetes_pedigree_function:
+    range: "0.0-2.5"
+
+disclaimer:
+  medical: false
+  legal: >
+    This application does not provide medical advice.
+<<<<<<< HEAD
+    It is intended for educational and portfolio demonstration purposes only.
+=======
+    It is intended for educational and portfolio demonstration purposes only.
+>>>>>>> e5da373 (Change in UI)
